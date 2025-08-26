@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestión Académica</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f5d7a3 0%, #3c6ea5 100%);
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 30px auto;
+      background-color: rgba(255, 255, 255, 0.95);
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      padding: 20px;
+    }
+    .header {
+      background-color: #1C559C;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      border-radius: 8px 8px 0 0;
+    }
+    .tabs {
+      display: flex;
+      background-color: rgba(255, 255, 255, 0.8);
+      border-bottom: 2px solid #3c6ea5;
+      margin-top: 10px;
+    }
+    .tab {
+      flex: 1;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: bold;
+      border-right: 1px solid #ccc;
+      color: #1c4c94;
+    }
+    .tab:last-child {
+      border-right: none;
+    }
+    .tab.active {
+      border-bottom: 3px solid #1c4c94;
+    }
+    .content {
+      padding: 20px;
+      min-height: 300px;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    .form-group label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 5px;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 8px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .button {
+      background-color: #005f8f;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+      margin-top: 10px;
+      border-radius: 4px;
+    }
+    .button:hover {
+      background-color: #004b70;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h2>Gestión Académica</h2>
+      <p>Administrador</p>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" onclick="showTab('planes')">Planes de Estudio</div>
+      <div class="tab" onclick="showTab('asignaturas')">Asignaturas</div>
+      <div class="tab" onclick="showTab('horarios')">Horarios</div>
+      <div class="tab" onclick="showTab('periodos')">Periodos Académicos</div>
+    </div>
+      <!-- Planes de Estudio -->
+        <div id="planes">
+          <form>
+            <div class="content">
+              <div class="max-w-6xl mx-auto p-6 bg-white rounded-lg shadow-md">
+                <!-- Filtro por tipo -->
+                <div class="mb-6">
+                  <label for="filtroTipo" class="block text-gray-700 font-medium mb-2">Filtrar por tipo de carrera:</label>
+                    <select id="filtroTipo" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                      <option value="" disabled selected>Seleccione una carrera</option>
+                      <option value=""></option>
+                    </select>
+                </div>
+
+                <!-- Tabla de resultados -->
+                <div class="overflow-x-auto">
+                  <table class="min-w-full bg-white border border-gray-300 rounded-lg">
+                    <thead class="bg-gray-100">
+                      <tr>
+                          <th class="px-4 py-2 text-left text-sm font-medium text-gray-700">Cuatrimestre</th>
+                          <th class="px-4 py-2 text-left text-sm font-medium text-gray-700">Código</th>
+                          <th class="px-4 py-2 text-left text-sm font-medium text-gray-700">Curso</th>
+                          <th class="px-4 py-2 text-left text-sm font-medium text-gray-700">Horas</th>
+                          <th class="px-4 py-2 text-left text-sm font-medium text-gray-700">Créditos</th>
+                          <th class="px-4 py-2 text-left text-sm font-medium text-gray-700">Requisitos</th>
+                          <th class="px-4 py-2 text-left text-sm font-medium text-gray-700">Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tablaPlanes" class="divide-y divide-gray-200">
+                      <!-- Datos dinámicos -->
+                    </tbody>
+                  </table>
+                </div>
+
+              </div>
+            </div>
+            <button class="button">Registrar Plan</button>
+          </form>
+        </div>
+
+        <!-- Asignaturas -->
+        <div id="asignaturas" style="display:none;">
+          <form>
+            <div class="form-group"><label>Nombre de la asignatura:</label><input type="text"></div>
+            <div class="form-group"><label>Plan de estudio:</label>
+              <select>
+                <option>Informática - 2023</option>
+                <option>Matemáticas - 2022</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Créditos:</label><input type="number" min="1"></div>
+            <button class="button">Registrar Asignatura</button>
+          </form>
+        </div>
+
+        <!-- Horarios -->
+        <div id="horarios" style="display:none;">
+          <form>
+            <div class="form-group"><label>Asignatura:</label>
+              <select>
+                <option>Programación I</option>
+                <option>Álgebra Lineal</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Día:</label>
+              <select>
+                <option>Lunes</option>
+                <option>Martes</option>
+                <option>Miércoles</option>
+                <option>Jueves</option>
+                <option>Viernes</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Hora de inicio:</label><input type="time"></div>
+            <div class="form-group"><label>Hora de fin:</label><input type="time"></div>
+            <button class="button">Registrar Horario</button>
+          </form>
+        </div>
+
+        <!-- Periodos Académicos -->
+        <div id="periodos" style="display:none;">
+          <form>
+            <div class="form-group"><label>Nombre del periodo:</label><input type="text" placeholder="Ej. I Semestre 2025"></div>
+            <div class="form-group"><label>Fecha de inicio:</label><input type="date"></div>
+            <div class="form-group"><label>Fecha de fin:</label><input type="date"></div>
+            <button class="button">Registrar Periodo</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showTab(tabId) {
+      const tabs = document.querySelectorAll('.tab');
+      tabs.forEach(tab => tab.classList.remove('active'));
+      event.target.classList.add('active');
+
+      const sections = ['planes', 'asignaturas', 'horarios', 'periodos'];
+      sections.forEach(id => {
+        document.getElementById(id).style.display = id === tabId ? 'block' : 'none';
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const select = document.getElementById('filtroTipo');
+      const tablaBody = document.getElementById('tablaPlanes');
+
+      // Cargar opciones del select
+      try {
+        const response = await fetch('/api/carreras');
+        const carreras = await response.json();
+
+        carreras.forEach(carrera => {
+          const option = document.createElement('option');
+          option.value = carrera.NombreCarrera; // O CodigoCarrera si prefieres
+          option.textContent = carrera.NombreCarrera;
+          select.appendChild(option);
+        });
+      } catch (error) {
+        console.error('Error cargando carreras:', error);
+      }
+
+      // Evento cuando el usuario selecciona una carrera
+      select.addEventListener('change', async () => {
+        const carreraSeleccionada = select.value;
+        tablaBody.innerHTML = ''; // limpiar tabla
+
+        try {
+          const response = await fetch(`/api/materias/${encodeURIComponent(carreraSeleccionada)}`);
+          const materias = await response.json();
+
+          materias.forEach(materia => {
+            const fila = document.createElement('tr');
+            fila.innerHTML = `
+              <td class="px-4 py-2">${materia.Ciclo || '-'}</td>
+              <td class="px-4 py-2">${materia.CodigoMateria}</td>
+              <td class="px-4 py-2">${materia.NombreMateria}</td>
+              <td class="px-4 py-2">${materia.Horas}</td>
+              <td class="px-4 py-2">${materia.Creditos}</td>
+              <td class="px-4 py-2">${materia.Dependencias || '-'}</td>
+              <td class="px-4 py-2">
+                <!-- Aquí puedes poner botones si los necesitas -->
+                <button class="text-blue-600 hover:underline">Ver</button>
+              </td>
+            `;
+            tablaBody.appendChild(fila);
+          });
+        } catch (error) {
+          console.error('Error cargando materias:', error);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

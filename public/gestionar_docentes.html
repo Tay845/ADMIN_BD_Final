@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestión de Docentes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #f5d7a3 0%, #3c6ea5 100%);
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      width: 90%;
+      max-width: 1500px;
+      margin: 30px auto;
+      background-color: rgba(255, 255, 255, 0.95);
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      padding: 20px;
+    }
+    .header {
+      background-color: #1C559C;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      border-radius: 8px 8px 0 0;
+    }
+    .tabs {
+      display: flex;
+      background-color: rgba(255, 255, 255, 0.8);
+      border-bottom: 2px solid #3c6ea5;
+      margin-top: 10px;
+    }
+    .tab {
+      flex: 1;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: bold;
+      border-right: 1px solid #ccc;
+      color: #1c4c94;
+    }
+    .tab:last-child {
+      border-right: none;
+    }
+    .tab.active {
+      border-bottom: 3px solid #1c4c94;
+    }
+    .content {
+      padding: 20px;
+      min-height: 300px;
+      overflow-x: auto;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    .form-group label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 5px;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 8px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .button {
+      background-color: #005f8f;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+      margin-top: 10px;
+      border-radius: 4px;
+    }
+    .button:hover {
+      background-color: #004b70;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      box-sizing: border-box;
+    }
+    td {
+      word-wrap: break-word;
+      word-break: break-word;
+    }
+    .content {
+      overflow-x: auto;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: left;
+    }
+    th {
+      background-color: #bcd9f7;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-content {
+      background-color: #fff;
+      margin: 5% auto;
+      padding: 20px;
+      width: 95%;
+      max-width: 600px;
+      border-radius: 8px;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto; 
+    }
+
+    .close {
+      position: absolute;
+      top: 10px; right: 15px;
+      font-size: 24px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h2>Gestión de Docentes</h2>
+      <p>Administrador</p>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" onclick="showTab('consulta')">Consulta</div>
+      <div class="tab" onclick="showTab('registro')">Registro</div>
+    </div>
+
+    <div class="content">
+      <!-- Consulta -->
+      <div id="consulta">
+        <p>Listado de docentes registrados:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>ID Profesor</th>
+              <th>Idenficación</th>
+              <th>Nombre</th>
+              <th>Telefono</th>
+              <th>Dirección</th>
+              <th>ID Usuario</th>
+              <th>Correo Electronico</th>
+              <th>Contraseña</th>
+              <th>Fecha Creación</th>
+              <th>Asignatura</th>
+              <th>Horario</th>
+              <th>Aula</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Los datos se cargarán aquí dinámicamente -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Registro -->
+      <div id="registro" style="display:none;">
+        <form>
+          <div class="form-group"><label>Número idenficación:</label><input id="cedula" type="text"></div>
+          <div class="form-group"><label>Nombre completo:</label><input id="nombre" type="text"></div>
+          <div class="form-group"><label>Teléfono:</label><input id="celular" type="tel"></div>
+          <div class="form-group"><label>Dirección:</label><input id="direccion" type="text"></div>
+          <div class="form-group"><label>Correo electrónico:</label><input id="correo" type="email"></div>
+          <div class="form-group"><label>Contraseña:</label><input id="contraseña" type="password"></div>
+          <div class="form-group"><label>Departamento:</label>
+            <select>
+              <option>Informática</option>
+              <option>Matemáticas</option>
+              <option>Inglés</option>
+            </select>
+          </div>
+          
+          <button class="button">Registrar docente</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de actualización -->
+  <div id="modalActualizar" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h3>Actualizar Profesor</h3>
+      <form id="formActualizar">
+        <input type="hidden" id="actualizar-id">
+        <div class="form-group"><label>Nombre:</label><input type="text" id="actualizar-nombre"></div>
+        <div class="form-group"><label>Teléfono:</label><input type="text" id="actualizar-telefono"></div>
+        <div class="form-group"><label>Dirección:</label><input type="text" id="actualizar-direccion"></div>
+        <div class="form-group"><label>Correo:</label><input type="email" id="actualizar-correo"></div>
+        <div class="form-group"><label>Contraseña:</label><input type="text" id="actualizar-contraseña"></div>
+        <div class="form-group"><label>Asignatura:</label><input type="text" id="actualizar-asignatura"></div>
+        <div class="form-group"><label>Horario:</label><input type="text" id="actualizar-horario"></div>
+        <div class="form-group"><label>Aula:</label><input type="text" id="actualizar-aula"></div>
+        <button type="submit" class="button">Guardar cambios</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    async function cargarProfesores() {
+      try {
+        const response = await fetch('/api/profesores');
+        if (!response.ok) {
+          throw new Error('Error al obtener los datos de los profesores');
+        }
+
+        const profesores = await response.json();
+        const tbody = document.querySelector('#consulta tbody');
+        tbody.innerHTML = ''; // Limpiar contenido anterior
+
+        profesores.forEach(profesor => {
+          const tr = document.createElement('tr');
+
+          tr.innerHTML = `
+            <td>${profesor.ID_Profesor || ''}</td>
+            <td>${profesor.Identificacion || ''}</td>
+            <td>${profesor.Nombre || ''}</td>
+            <td>${profesor.Telefono || ''}</td>
+            <td>${profesor.Direccion || ''}</td>
+            <td>${profesor.ID_Usuario || ''}</td>
+            <td>${profesor.CorreoUsuario || ''}</td>
+            <td>${profesor.Contraseña || ''}</td>
+            <td>${profesor.FechaCreacion || ''}</td>
+            <td>${profesor.Asignatura || ''}</td>
+            <td>${profesor.Horario || ''}</td>
+            <td>${profesor.Aula || ''}</td>
+            <td>
+              <button class="button eliminar-btn" data-id="${profesor.id_profesor}">Eliminar</button>
+              <button class="button actualizar-btn" data-id="${profesor.id_profesor}">Actualizar</button>
+            </td>
+          `;
+
+          tbody.appendChild(tr);
+        });
+      } catch (error) {
+        console.error('Error:', error);
+        alert('No se pudo cargar la lista de profesores');
+      }
+
+        document.querySelectorAll('.actualizar-btn').forEach(button => {
+        button.addEventListener('click', () => {
+          const id = button.getAttribute('data-id');
+
+          // Buscar la fila completa del profesor
+          const fila = button.closest('tr');
+          const celdas = fila.querySelectorAll('td');
+
+          // Rellenar el formulario del modal
+          document.getElementById('actualizar-id').value = id;
+          document.getElementById('actualizar-nombre').value = celdas[2].innerText;
+          document.getElementById('actualizar-telefono').value = celdas[3].innerText;
+          document.getElementById('actualizar-direccion').value = celdas[4].innerText;
+          document.getElementById('actualizar-correo').value = celdas[6].innerText;
+          document.getElementById('actualizar-contraseña').value = celdas[7].innerText;
+          document.getElementById('actualizar-asignatura').value = celdas[9].innerText;
+          document.getElementById('actualizar-horario').value = celdas[10].innerText;
+          document.getElementById('actualizar-aula').value = celdas[11].innerText;
+
+          // Mostrar el modal
+          document.getElementById('modalActualizar').style.display = 'block';
+        });
+      });
+
+      // Cerrar modal
+      document.querySelector('.close').onclick = () => {
+        document.getElementById('modalActualizar').style.display = 'none';
+      };
+      window.onclick = function(event) {
+        const modal = document.getElementById('modalActualizar');
+        if (event.target == modal) modal.style.display = 'none';
+      };
+
+      // Enviar actualización
+      document.getElementById('formActualizar').addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const id = document.getElementById('actualizar-id').value;
+        const data = {
+          nombre: document.getElementById('actualizar-nombre').value,
+          telefono: document.getElementById('actualizar-telefono').value,
+          direccion: document.getElementById('actualizar-direccion').value,
+          correo: document.getElementById('actualizar-correo').value,
+          Contraseña: document.getElementById('actualizar-contraseña').value,
+          asignatura: document.getElementById('actualizar-asignatura').value,
+          horario: document.getElementById('actualizar-horario').value,
+          aula: document.getElementById('actualizar-aula').value
+        };
+
+        try {
+          const response = await fetch(`/api/profesores/${id}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+          });
+
+          if (response.ok) {
+            alert('Profesor actualizado');
+            document.getElementById('modalActualizar').style.display = 'none';
+            cargarProfesores(); // Recargar la tabla
+          } else {
+            alert('Error al actualizar');
+          }
+        } catch (error) {
+          console.error('Error al actualizar:', error);
+        }
+      });
+
+      // Botones de eliminar
+      document.querySelectorAll('.eliminar-btn').forEach(button => {
+        button.addEventListener('click', async () => {
+          const id = button.getAttribute('data-id');
+          if (confirm(`¿Estás seguro de que quieres eliminar al profesor con ID ${id}?`)) {
+            try {
+              const response = await fetch(`/api/profesores/${id}`, { method: 'DELETE' });
+              if (response.ok) {
+                alert('Profesor eliminado exitosamente');
+                cargarProfesores(); // Recargar la tabla
+              } else {
+                alert('Error al eliminar el profesor');
+              }
+            } catch (error) {
+              console.error('Error al eliminar:', error);
+            }
+          }
+        });
+      });
+    }
+
+    function showTab(tabId) {
+      const tabs = document.querySelectorAll('.tab');
+      tabs.forEach(tab => tab.classList.remove('active'));
+      event.target.classList.add('active');
+
+      const sections = ['consulta', 'registro'];
+      sections.forEach(id => {
+        document.getElementById(id).style.display = id === tabId ? 'block' : 'none';
+      });
+
+      // Si se abre la pestaña de consulta, cargar los datos
+      if (tabId === 'consulta') {
+        cargarProfesores();
+      }
+    }
+
+    // Cargar automáticamente la tabla al cargar la página si la pestaña está activa
+    window.addEventListener('DOMContentLoaded', () => {
+      if (document.querySelector('.tab.active').textContent === 'Consulta') {
+        cargarProfesores();
+      }
+    });
+  </script>
+</body>
+</html>

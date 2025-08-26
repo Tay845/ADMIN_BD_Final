@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pago</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #295676;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .box {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            width: 650px;
+            height: 400px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .box1 {
+            background-color: #e3e3e3;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            width: 250px;
+            height: 250px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .box2 {
+            background-color: #e3e3e3;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            width: 300px;
+            height: 300px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .operation-details, .payment-details {
+            width: 90%;
+        }
+        .operation-details h2, .payment-details h2 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        .operation-details p, .payment-details p {
+            margin: 5px 0;
+        }
+        .payment-details input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .payment-details button {
+            width: 48%;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .cancel-button {
+            background-color: #f44336;
+            color: #fff;
+        }
+        .pay-button {
+            background-color: #4CAF50;
+            color: #fff;
+        }
+        .service-offer {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+        .service-offer img {
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="box"> 
+            <div class="box1">
+                <div class="operation-details">
+                    <h2>Datos de la operación</h2>
+                    <p><strong>Fecha:</strong></p>
+                    <div style="text-align: right;">
+                        <p>12/08/2025 14:46</p>
+                    </div>
+                    <p><strong>Pedido:</strong></p>
+                    <div style="text-align: right;">
+                        <p>0000000001</p>
+                    </div>
+                    <p><strong>Comercio:</strong></p>
+                    <div style="text-align: right;">
+                        <p>UNIVERSIDAD</p>
+                    </div>
+                    <div style="text-align: righ; color: rgb(191, 12, 12);">
+                        <p><strong>IMPORTE:</strong></p>
+                        <p>₡ 100 000</p>
+                    </div>
+                </div>
+            </div>
+            <div class="box2">
+                <div class="payment-details">
+                    <h2>Pagar con Tarjeta</h2>
+                    <div style="position: relative; margin-bottom: 10px;">
+                        <i class="fa-solid fa-credit-card" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: gray;"></i>
+                        <input type="text" placeholder="Nº de tarjeta" style="padding-left: 30px;">
+                    </div>
+
+                    <div style="position: relative; margin-bottom: 10px;">
+                        <i class="fa-regular fa-calendar" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: gray;"></i>
+                        <input type="text" placeholder="Caducidad" style="padding-left: 30px;">
+                    </div>
+
+                    <div style="position: relative;">
+                        <i class="fa-solid fa-lock" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: gray;"></i>
+                        <input type="text" placeholder="CVV" style="padding-left: 30px;">
+                    </div>
+
+                    <div>
+                        <button class="cancel-button">Cancelar</button>
+                        <button class="pay-button">Pagar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Administración Institucional</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f5d7a3 0%, #3c6ea5 100%);
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 30px auto;
+      background-color: rgba(255, 255, 255, 0.95);
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      padding: 20px;
+    }
+    .header {
+      background-color: #1C559C;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      border-radius: 8px 8px 0 0;
+    }
+    .tabs {
+      display: flex;
+      background-color: rgba(255, 255, 255, 0.8);
+      border-bottom: 2px solid #3c6ea5;
+      margin-top: 10px;
+    }
+    .tab {
+      flex: 1;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: bold;
+      border-right: 1px solid #ccc;
+      color: #1c4c94;
+    }
+    .tab:last-child {
+      border-right: none;
+    }
+    .tab.active {
+      border-bottom: 3px solid #1c4c94;
+    }
+    .content {
+      padding: 20px;
+      min-height: 300px;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    .form-group label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 5px;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 8px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .button {
+      background-color: #005f8f;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+      margin-top: 10px;
+      border-radius: 4px;
+    }
+    .button:hover {
+      background-color: #004b70;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: left;
+    }
+    th {
+      background-color: #e0ecf8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h2>Administración Institucional</h2>
+      <p>Administrador</p>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" onclick="showTab('usuarios')">Gestión de Usuarios</div>
+      <div class="tab" onclick="showTab('permisos')">Permisos</div>
+      <div class="tab" onclick="showTab('configuracion')">Configuración General</div>
+      <div class="tab" onclick="showTab('seguridad')">Seguridad</div>
+    </div>
+
+    <div class="content">
+      <!-- Gestión de Usuarios -->
+      <div id="usuarios">
+        <form>
+          <div class="form-group"><label>Nombre de usuario:</label><input type="text"></div>
+          <div class="form-group"><label>Correo electrónico:</label><input type="email"></div>
+          <div class="form-group"><label>Rol:</label>
+            <select>
+              <option>Administrador</option>
+              <option>Docente</option>
+              <option>Estudiante</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Contraseña:</label><input type="password"></div>
+          <button class="button">Registrar Usuario</button>
+        </form>
+      </div>
+
+      <!-- Permisos -->
+      <div id="permisos" style="display:none;">
+        <form>
+          <div class="form-group"><label>Seleccionar usuario:</label>
+            <select>
+              <option>Emily Navarro - Administrador</option>
+              <option>Juan Pérez - Docente</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Permisos asignados:</label>
+            <select multiple>
+              <option>Acceso a gestión académica</option>
+              <option>Acceso a gestión estudiantil</option>
+              <option>Acceso a reportes</option>
+              <option>Modificar configuración</option>
+            </select>
+          </div>
+          <button class="button">Actualizar Permisos</button>
+        </form>
+      </div>
+
+      <!-- Configuración General -->
+      <div id="configuracion" style="display:none;">
+        <form>
+          <div class="form-group"><label>Nombre de la institución:</label><input type="text" value="Universidad Avatar"></div>
+          <div class="form-group"><label>Correo institucional:</label><input type="email" value="info@avatar.edu"></div>
+          <div class="form-group"><label>Teléfono:</label><input type="tel" value="2222-2222"></div>
+          <button class="button">Guardar Configuración</button>
+        </form>
+      </div>
+
+      <!-- Seguridad -->
+      <div id="seguridad" style="display:none;">
+        <form>
+          <div class="form-group"><label>Política de contraseñas:</label>
+            <select>
+              <option>Requiere mínimo 8 caracteres</option>
+              <option>Requiere mayúsculas y números</option>
+              <option>Requiere autenticación en dos pasos</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Sesión automática:</label>
+            <select>
+              <option>Desactivada</option>
+              <option>Activada (30 min)</option>
+              <option>Activada (60 min)</option>
+            </select>
+          </div>
+          <button class="button">Aplicar Seguridad</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showTab(tabId) {
+      const tabs = document.querySelectorAll('.tab');
+      tabs.forEach(tab => tab.classList.remove('active'));
+      event.target.classList.add('active');
+
+      const sections = ['usuarios', 'permisos', 'configuracion', 'seguridad'];
+      sections.forEach(id => {
+        document.getElementById(id).style.display = id === tabId ? 'block' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

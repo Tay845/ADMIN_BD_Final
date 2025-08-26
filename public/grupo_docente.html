@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistema Avatar - Gestión Docente</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #f5d7a3 0%, #3c6ea5 100%);
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      width: 90%;
+      margin: 20px auto;
+      background-color: rgba(255, 255, 255, 0.95);
+      border: 1px solid #ccc;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .header {
+      background-color: #1C559C;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      border-radius: 6px 6px 0 0;
+    }
+    .tabs {
+      display: flex;
+      background-color: rgba(255, 255, 255, 0.8);
+      border-bottom: 2px solid #3c6ea5;
+    }
+    .tab {
+      flex: 1;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: bold;
+      border-right: 1px solid #ccc;
+      color: #1c4c94;
+    }
+    .tab:last-child {
+      border-right: none;
+    }
+    .tab.active {
+      border-bottom: 3px solid #1c4c94;
+    }
+    .content {
+      padding: 20px;
+      min-height: 300px;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    .form-group label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 5px;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 8px;
+      box-sizing: border-box;
+    }
+    .button {
+      background-color: #005f8f;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+      margin-top: 10px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Grupo #</h1>
+      <p>Profesor:</p>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" onclick="showTab('lista')">Lista de Estudiantes</div>
+      <div class="tab" onclick="showTab('notas')">Notas</div>
+      <div class="tab" onclick="showTab('ausencias')">Ausencias</div>
+      <div class="tab" onclick="showTab('observaciones')">Observaciones</div>
+      <div class="tab" onclick="showTab('reportes')">Reportes</div>
+    </div>
+
+    <div class="content">
+      <!-- Lista de Estudiantes -->
+      <div id="lista">
+        <p>Lista de estudiantes del grupo:</p>
+        <table id="tablaEstudiantes" border="1" style="width:100%; text-align:left;">
+            <thead>
+            <tr>
+                <th>Cédula</th>
+                <th>Nombre</th>
+                <th>Correo</th>
+            </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        <button class="button">Descargar lista</button>
+      </div>
+
+      <!-- Notas -->
+      <div id="notas" style="display:none;">
+        <div class="form-group"><label>Estudiante:</label>
+            <select id="selectEstudiante">
+                <option value="" disabled selected>Seleccione al estudiante</option>
+                <option>Cargando...</option>
+                <option value="305510458">Persona 1 - 305510458</option>
+            </select>
+        </div>
+        <div id="infoEstudiante">
+            <p><strong>Nombre:</strong> Persona 1</p>
+            <p><strong>Cédula:</strong> 305510458</p>
+            <p><strong>Correo:</strong> 101110111@universidad.com</p>
+        </div>
+        <div class="form-group"><label>Nota 1:</label><input type="number" min="0" max="100"></div>
+        <div class="form-group"><label>Nota 2:</label><input type="number" min="0" max="100"></div>
+        <div class="form-group"><label>Nota Final:</label><input type="number" min="0" max="100"></div>
+        <div class="form-group"><label>Proyecto Final:</label><input type="number" min="0" max="100"></div>
+        <button class="button">Guardar notas</button>
+      </div>
+
+      <!-- Ausencias -->
+      <div id="ausencias" style="display:none;">
+        <div class="form-group"><label>Estudiante:</label>
+            <select id="selectEstudiante">
+                <option value="" disabled selected>Seleccione al estudiante</option>
+                <option>Cargando...</option>
+                <option value="305510458">Persona 1 - 305510458</option>
+            </select>
+        </div>
+        <div id="infoEstudiante">
+            <p><strong>Nombre:</strong> Persona 1</p>
+            <p><strong>Cédula:</strong> 305510458</p>
+            <p><strong>Correo:</strong> 101110111@universidad.com</p>
+        </div>
+        <div class="form-group"><label>Fecha de ausencia:</label><input type="date"></div>
+        <div class="form-group"><label>Justificación:</label><textarea rows="3"></textarea></div>
+        <button class="button">Registrar ausencia</button>
+      </div>
+
+      <!-- Observaciones -->
+      <div id="observaciones" style="display:none;">
+        <div class="form-group"><label>Estudiante:</label>
+            <select id="selectEstudiante">
+                <option value="" disabled selected>Seleccione al estudiante</option>
+                <option>Cargando...</option>
+                <option value="305510458">Persona 1 - 305510458</option>
+            </select>
+        </div>
+        <div id="infoEstudiante">
+            <p><strong>Nombre:</strong> Persona 1</p>
+            <p><strong>Cédula:</strong> 305510458</p>
+            <p><strong>Correo:</strong> 101110111@universidad.com</p>
+        </div>
+        <div class="form-group"><label>Observación:</label><textarea rows="4"></textarea></div>
+        <button class="button">Guardar observación</button>
+      </div>
+
+      <!-- Reportes -->
+      <div id="reportes" style="display:none;">
+        <p>Generar reportes de notas, asistencia y observaciones.</p>
+        <button class="button">Generar reporte PDF</button>
+        <button class="button">Exportar a Excel</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showTab(tabId) {
+      const tabs = document.querySelectorAll('.tab');
+      tabs.forEach(tab => tab.classList.remove('active'));
+      event.target.classList.add('active');
+
+      const sections = ['lista', 'notas', 'ausencias', 'observaciones', 'reportes'];
+      sections.forEach(id => {
+        document.getElementById(id).style.display = id === tabId ? 'block' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

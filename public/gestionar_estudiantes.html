@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestión Estudiantil</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f5d7a3 0%, #3c6ea5 100%);
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 30px auto;
+      background-color: rgba(255, 255, 255, 0.95);
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      padding: 20px;
+    }
+    .header {
+      background-color: #1C559C;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      border-radius: 8px 8px 0 0;
+    }
+    .tabs {
+      display: flex;
+      background-color: rgba(255, 255, 255, 0.8);
+      border-bottom: 2px solid #3c6ea5;
+      margin-top: 10px;
+    }
+    .tab {
+      flex: 1;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: bold;
+      border-right: 1px solid #ccc;
+      color: #1c4c94;
+    }
+    .tab:last-child {
+      border-right: none;
+    }
+    .tab.active {
+      border-bottom: 3px solid #1c4c94;
+    }
+    .content {
+      padding: 20px;
+      min-height: 300px;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    .form-group label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 5px;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 8px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .button {
+      background-color: #005f8f;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+      margin-top: 10px;
+      border-radius: 4px;
+    }
+    .button:hover {
+      background-color: #004b70;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: left;
+    }
+    th {
+      background-color: #e0ecf8;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-content {
+      background-color: #fff;
+      margin: 5% auto;
+      padding: 20px;
+      width: 95%;
+      max-width: 600px;
+      border-radius: 8px;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto; 
+    }
+
+    .close {
+      position: absolute;
+      top: 10px; right: 15px;
+      font-size: 24px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h2>Gestión Estudiantil</h2>
+      <p>Administrador</p>
+    </div>
+
+    <div class="content">
+      <!-- Revisar Estudiantes -->
+      <!-- Planes de Estudio -->
+        <div id="planes">
+          <form>
+            <div class="content">
+              <div class="max-w-6xl mx-auto p-6 bg-white rounded-lg shadow-md">
+                <!-- Filtro por tipo -->
+                <div class="mb-6">
+                  <label for="filtroTipo" class="block text-gray-700 font-medium mb-2">Filtrar por tipo de carrera:</label>
+                    <select id="filtroTipo" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                      <option value="" disabled selected>Seleccione una carrera</option>
+                      <option value=""></option>
+                    </select>
+                </div>
+
+                <!-- Tabla de resultados -->
+                      <!-- Consulta -->
+                <div id="consulta">
+                  <p>Listado de estudiantes registrados por carrera:</p>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>ID Estudiante</th>
+                        <th>Idenficación</th>
+                        <th>Nombre</th>
+                        <th>Teléfono</th>
+                        <th>Dirección</th>
+                        <th>ID Usuario</th>
+                        <th>Correo Electronico</th>
+                        <th>Contraseña</th>
+                        <th>Fecha Creación</th>
+                        <th>Materia</th>
+                        <th>Horario</th>
+                        <th>Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <!-- Los datos se cargarán aquí dinámicamente -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+    </div>
+  </div>
+
+  <!-- Modal de actualización -->
+  <div id="modalActualizar" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h3>Actualizar Profesor</h3>
+      <form id="formActualizar">
+        <input type="hidden" id="actualizar-id">
+        <div class="form-group"><label>Nombre:</label><input type="text" id="actualizar-nombre"></div>
+        <div class="form-group"><label>Teléfono:</label><input type="text" id="actualizar-telefono"></div>
+        <div class="form-group"><label>Dirección:</label><input type="text" id="actualizar-direccion"></div>
+        <div class="form-group"><label>Correo:</label><input type="email" id="actualizar-correo"></div>
+        <div class="form-group"><label>Contraseña:</label><input type="text" id="actualizar-contraseña"></div>
+        <div class="form-group"><label>Materia:</label><input type="text" id="actualizar-materia"></div>
+        <div class="form-group"><label>Horario:</label><input type="text" id="actualizar-horario"></div>
+        <button type="submit" class="button">Guardar cambios</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    async function cargarCarreras() {
+      try {
+        const response = await fetch('/api/carreras');
+        const data = await response.json();
+
+        const select = document.getElementById('filtroTipo');
+        select.innerHTML = '<option value="" disabled selected>Seleccione una carrera</option>';
+
+        data.forEach(carrera => {
+          const option = document.createElement('option');
+          option.value = carrera.NombreCarrera;
+          option.textContent = carrera.NombreCarrera;
+          select.appendChild(option);
+        });
+      } catch (err) {
+        console.error('Error al cargar carreras:', err);
+        alert('No se pudieron cargar las carreras');
+      }
+    }
+
+    async function cargarEstudiantesPorCarrera(nombreCarrera) {
+      try {
+        const response = await fetch(`/api/estudiantes/${encodeURIComponent(nombreCarrera)}`);
+        const estudiantes = await response.json();
+
+        const tbody = document.querySelector('#consulta tbody');
+        tbody.innerHTML = '';
+
+        estudiantes.forEach(est => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${est.ID_Estudiante}</td>
+            <td>${est.Identificación}</td>
+            <td>${est.Nombre}</td>
+            <td>${est.Telefono}</td>
+            <td>${est.Direccion}</td>
+            <td>${est.ID_Usuario}</td>
+            <td>${est.CorreoElectronico}</td>
+            <td>${est.Contraseña}</td>
+            <td>${est.FechaCreacion}</td>
+            <td>${est.Materia}</td>
+            <td>${est.Horario}</td>
+            <td>
+              <button class="button actualizar-btn" data-id="${est.ID_Estudiante}">Actualizar</button>
+              <button class="button eliminar-btn" data-id="${est.ID_Estudiante}">Eliminar</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        agregarEventosBotones();
+      } catch (err) {
+        console.error('Error al cargar estudiantes:', err);
+        alert('No se pudieron cargar los estudiantes');
+      }
+    }
+
+    function agregarEventosBotones() {
+      document.querySelectorAll('.actualizar-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const fila = btn.closest('tr');
+          const celdas = fila.querySelectorAll('td');
+          document.getElementById('actualizar-id').value = btn.dataset.id;
+          document.getElementById('actualizar-nombre').value = celdas[2].innerText;
+          document.getElementById('actualizar-telefono').value = celdas[3].innerText;
+          document.getElementById('actualizar-direccion').value = celdas[4].innerText;
+          document.getElementById('actualizar-correo').value = celdas[6].innerText;
+          document.getElementById('actualizar-contraseña').value = celdas[7].innerText;
+          document.getElementById('modalActualizar').style.display = 'block';
+        });
+      });
+
+      document.querySelectorAll('.eliminar-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = btn.dataset.id;
+          if (confirm('¿Deseas eliminar este estudiante?')) {
+            try {
+              const res = await fetch(`/api/estudiantes/${id}`, { method: 'DELETE' });
+              if (res.ok) {
+                alert('Estudiante eliminado');
+                const carreraSeleccionada = document.getElementById('filtroTipo').value;
+                cargarEstudiantesPorCarrera(carreraSeleccionada);
+              } else {
+                alert('Error al eliminar');
+              }
+            } catch (err) {
+              console.error(err);
+              alert('Error al eliminar');
+            }
+          }
+        });
+      });
+    }
+
+    document.getElementById('filtroTipo').addEventListener('change', function () {
+      const carrera = this.value;
+      if (carrera) {
+        cargarEstudiantesPorCarrera(carrera);
+      }
+    });
+
+    // Enviar formulario de actualización
+    document.getElementById('formActualizar').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const id = document.getElementById('actualizar-id').value;
+
+      const data = {
+        nombre: document.getElementById('actualizar-nombre').value,
+        telefono: document.getElementById('actualizar-telefono').value,
+        direccion: document.getElementById('actualizar-direccion').value,
+        correo: document.getElementById('actualizar-correo').value,
+        contraseña: document.getElementById('actualizar-contraseña').value
+      };
+
+      try {
+        const res = await fetch(`/api/estudiantes/${id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        if (res.ok) {
+          alert('Estudiante actualizado');
+          document.getElementById('modalActualizar').style.display = 'none';
+          const carreraSeleccionada = document.getElementById('filtroTipo').value;
+          cargarEstudiantesPorCarrera(carreraSeleccionada);
+        } else {
+          alert('Error al actualizar');
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    });
+
+    // Cierre de modal
+    document.querySelector('.close').onclick = () => {
+      document.getElementById('modalActualizar').style.display = 'none';
+    };
+
+    window.onclick = (e) => {
+      const modal = document.getElementById('modalActualizar');
+      if (e.target === modal) {
+        modal.style.display = 'none';
+      }
+    };
+
+    // Al cargar la página
+    window.addEventListener('DOMContentLoaded', () => {
+      cargarCarreras();
+    });
+  </script>
+</body>
+</html>

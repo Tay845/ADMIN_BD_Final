@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Matrícula</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #e3b36b 0%, #1c4c94 100%);
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      width: 90%;
+      margin: 20px auto;
+      background-color: rgba(255, 255, 255, 0.95); /* blanco con transparencia */
+      border: 1px solid #ccc;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1); /* sombra suave */
+      border-radius: 8px;
+    }
+    .header {
+      background-color: #1C559C;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    .tabs {
+      display: flex;
+      background-color: #D8E7F8;
+      border-bottom: 2px solid #667eea;
+    }
+    .tab {
+      flex: 1;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: bold;
+      border-right: 1px solid #ccc;
+    }
+    .tab:last-child {
+      border-right: none;
+    }
+    .tab.disabled {
+      pointer-events: none;
+      opacity: 0.5;
+      cursor: default;
+    }
+    .tab.active {
+      border-bottom: 3px solid #005f8f;
+      font-weight: bold;
+    }
+    .content {
+      padding: 20px;
+      background-color: white;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    .form-group label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 5px;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 8px;
+      box-sizing: border-box;
+    }
+    .button {
+      background-color: #005f8f;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+      margin-top: 10px;
+      display: inline-block;
+    }
+        /* Modal base */
+    .modal {
+      display: none; 
+      position: fixed; 
+      z-index: 1000; 
+      left: 0;
+      top: 0;
+      width: 100%; 
+      height: 100%; 
+      overflow: auto; 
+      background-color: rgba(0,0,0,0.6);
+    }
+    /* Contenido del modal */
+    .modal-content {
+      background-color: #295676;
+      margin: 5% auto; 
+      border-radius: 8px;
+      padding: 20px;
+      width: 750px; 
+      position: relative;
+    }
+    /* Botón cerrar */
+    .close {
+      color: #aaa;
+      position: absolute;
+      right: 20px;
+      top: 10px;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .close:hover {
+      color: black;
+    }
+    .box {
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      width: 650px;
+      height: 400px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .box1 {
+      background-color: #e3e3e3;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      width: 250px;
+      height: 250px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .box2 {
+      background-color: #e3e3e3;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      width: 300px;
+      height: 300px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .operation-details, .payment-details {
+      width: 90%;
+    }
+    .operation-details h2, .payment-details h2 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+    .operation-details p, .payment-details p {
+      margin: 5px 0;
+    }
+    .payment-details input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .payment-details button {
+      width: 48%;
+      padding: 10px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .cancel-button {
+      background-color: #f44336;
+      color: #fff;
+    }
+    .pay-button {
+      background-color: #4CAF50;
+      color: #fff;
+    }
+    .materia-card {
+      background-color: #f5f9ff;
+      border-left: 5px solid #1C559C;
+      padding: 16px 20px;
+      margin: 15px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .materia-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    .materia-card h4 {
+      margin: 0 0 8px 0;
+      color: #1C559C;
+    }
+    .materia-card p {
+      margin: 0 0 12px 0;
+      color: #333;
+      font-size: 14px;
+    }
+    .materia-card button {
+      background-color: #005f8f;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.2s ease;
+    }
+    .materia-card button:hover {
+      background-color: #003f66;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Estudiante</h1>
+      <p>Módulo de Automatrícula</p>
+    </div>
+
+    </div><div class="tabs">
+      <div class="tab active" data-tab="personal">Personal</div>
+      <div class="tab disabled" data-tab="parametros">Parámetros</div>
+      <div class="tab disabled" data-tab="matricula">Matrícula</div>
+      <div class="tab disabled" data-tab="confirmacion">Confirmación</div>
+      <div class="tab disabled" data-tab="financiero">Financiero</div>
+    </div>
+
+    <div class="content" id="tab-content">
+      <!-- Personal tab content -->
+      <div id="personal">
+        <div class="form-group"><label>Carnet:</label><input type="text" placeholder="101110111" id="carnet" onblur="buscarEstudiantePorCarnet()"></div>
+        <div class="form-group"><label>Nombre:</label><input type="text" id="nombre"></div>
+        <div class="form-group"><label>Teléfono Celular:</label><input type="text" id="telefono"></div>
+        <div class="form-group"><label>Correo Electrónico:</label><input type="text" id="correo" placeholder="101110111@universidad.com"></div>
+        <div class="form-group"><label>Dirección:</label><input type="text" id="direccion"></div>
+        <button onclick="guardarEstudiante()" class="button">Actualizar</button>
+      </div>
+
+      <!-- Parámetros tab content -->
+      <div id="parametros" style="display:none;">
+        <div class="form-group"><label>Sede:</label><input type="text" value="UNIVERSIDAD CENTRAL" readonly></div>
+        <div class="form-group"><label>Año:</label>
+          <select>
+            <option value="" disabled selected>Seleccione un Año</option>
+            <option>Año Lectivo 2025</option>
+            <option>Año Lectivo 2024</option>
+            <option>Año Lectivo 2023</option>
+            <option>Año Lectivo 2022</option>
+            <option>Año Lectivo 2021</option>
+            <option>Año Lectivo 2020</option>
+          </select> 
+        </div>  
+        <div class="form-group"><label>Periodo:</label>
+          <select id="filtroPeriodo">
+              <option value="" disabled selected>Seleccione un Periodo</option>
+          </select>
+        </div>
+
+        <!-- ✅ Facultades y carreras DEBEN estar dentro del div#parametros -->
+        <div class="form-group"><label>Facultad:</label>
+          <input id="facultadResultado" type="text" readonly>
+        </div>          
+
+        <div class="form-group"><label>Carrera:</label>
+          <select id="filtroTipo">
+            <option value="" disabled selected>Seleccione la Carrera</option>
+          </select>          
+        </div>
+
+        <button onclick="goToTab('matricula')" class="button">Siguiente</button>
+      </div>
+
+      <!-- Matrícula tab content -->
+      <div id="matricula" style="display:none;">
+        <p>Aquí se mostrarán las materias disponibles para matrícula.</p>
+        <div class="materia-card" id="materiasContainer"></div>
+        <button onclick="goToTab('confirmacion')" class="button">Matricular</button>
+      </div>
+
+      <!-- Confirmación tab content -->
+      <div id="confirmacion" style="display:none;">
+        <p>Resumen de matrícula y botón para confirmar inscripción.</p>
+        <h3>Resumen de Matrícula</h3>
+        <p><strong>Estudiante:</strong> <span id="resCedula">${cedula}</span></p>
+        <p><strong>Carrera:</strong> <span id="resCarrera">${nombreCarrera}</span></p>
+        <p><strong>Ciclo:</strong> <span id="resCiclo">${nombreCiclo}</span></p>
+        <h4>Materias seleccionadas:</h4>
+        <ul id="resListaMaterias"></ul>
+        <button onclick="finalizarMatricula()" class="button">Finalizar Matricula</button>   
+      </div>
+
+      <!-- Financiero tab content -->
+      <div id="financiero" style="display:none;">
+        <p>Información sobre pagos, deudas y opciones de financiamiento.</p>
+        <button onclick="abrirModalSeleccionPago()" class="button">Realizar pago</button>
+        <button onclick="generarPDFMatricula()" class="button">Descargar Comprobante PDF</button>  
+      </div>
+    </div>
+
+    <!-- Modal de selección de método de pago -->
+    <div id="paymentChoiceModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closePaymentChoiceModal()">&times;</span>
+        <div class="container">
+          <h2>Seleccionar método de pago</h2>
+          <p>¿Cómo desea realizar el pago?</p>
+          <div style="display: flex; justify-content: space-around; margin-top: 20px;">
+            <button class="button" onclick="seleccionarMetodoPago('tarjeta')">Tarjeta</button>
+            <button class="button" onclick="seleccionarMetodoPago('efectivo')">Efectivo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal de pago -->
+    <div id="paymentModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <div class="container">
+          <div class="box"> 
+              <div class="box1">
+                <div class="operation-details">
+                  <h2>Datos de la operación</h2>
+                  <p><strong>Fecha:</strong> <span id="detalleFechaPago"></span></p>
+                  <p><strong>Pedido:</strong> <span id="detallePedido"></span></p>
+                  <p><strong>Comercio:</strong> UNIVERSIDAD</p>
+                  <p style="color: rgb(191, 12, 12);">
+                    <strong>IMPORTE:</strong> ₡ <span id="detalleImporte"></span>
+                  </p>
+                  <div id="mensajePago" style="display: none; background-color: #dff0d8; color: #3c763d; padding: 15px; margin: 20px; border-radius: 5px; text-align: center;">
+                    ✅ ¡Pago realizado con éxito!
+                  </div>
+                </div>
+              </div>
+              <div class="box2">
+                  <div class="payment-details">
+                      <h2>Pagar con Tarjeta</h2>
+
+                      <div style="position: relative; margin-bottom: 10px;">
+                          <i class="fa-solid fa-credit-card" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: gray;"></i>
+                          <input type="text" placeholder="Nº de tarjeta" style="padding-left: 30px;">
+                      </div>
+
+                      <div style="position: relative; margin-bottom: 10px;">
+                          <i class="fa-regular fa-calendar" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: gray;"></i>
+                          <input type="text" placeholder="Caducidad" style="padding-left: 30px;">
+                      </div>
+
+                      <div style="position: relative;">
+                          <i class="fa-solid fa-lock" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: gray;"></i>
+                          <input type="text" placeholder="CVV" style="padding-left: 30px;">
+                      </div>
+
+                      <div>
+                          <button class="cancel-button" onclick="closeModal()">Cancelar</button>
+                          <button class="pay-button" onclick="pagar()" >Pagar</button>
+                      </div>
+                  </div>
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+    async function buscarEstudiantePorCarnet() {
+      const carnet = document.getElementById('carnet').value.trim();
+      if (carnet === '') return;
+
+      try {
+        const res = await fetch(`/api/estudiante?carnet=${carnet}`);
+        if (!res.ok) throw new Error('Estudiante no encontrado');
+
+        const estudiante = await res.json();
+
+        document.getElementById('nombre').value = estudiante.nombre;
+        document.getElementById('telefono').value = estudiante.telefono;
+        document.getElementById('correo').value = estudiante.correo;
+        document.getElementById('direccion').value = estudiante.direccion;
+      } catch (error) {
+        alert('No se encontró el estudiante con ese carnet.');
+      }
+    }
+
+    const tabs = ['personal', 'parametros', 'matricula', 'confirmacion', 'financiero'];
+
+    // Inicializa el comportamiento de clic en pestañas (si habilitadas)
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        if (!tab.classList.contains('disabled')) {
+          const tabName = tab.getAttribute('data-tab');
+          showTab(tabName);
+        }
+      });
+    });
+
+    // Muestra la pestaña y contenido correspondiente
+    function showTab(tabName) {
+      // Oculta todas las secciones
+      tabs.forEach(id => {
+        const section = document.getElementById(id);
+        if (section) section.style.display = 'none';
+      });
+
+      // Quita clase active de todas las pestañas
+      document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+
+      // Muestra el contenido y marca pestaña activa
+      const section = document.getElementById(tabName);
+      const tab = document.querySelector(`.tab[data-tab="${tabName}"]`);
+      if (section) section.style.display = 'block';
+      if (tab) tab.classList.add('active');
+    }
+
+    // Guardar estudiante en la base de datos
+    async function guardarEstudiante() {
+      const cedula = document.querySelector('input[placeholder="101110111"]').value;
+      const nombre = document.querySelectorAll('input')[1].value;
+      const telefono = document.querySelectorAll('input')[2].value;
+      const correo = document.querySelector('input[placeholder="101110111@uni.com"]').value;
+      const direccion = document.querySelectorAll('input')[4].value;
+      const nombreCarrera = document.getElementById('filtroTipo').value;
+
+      if (!cedula || !nombre || !telefono || !correo || !direccion) {
+        alert('Por favor, complete todos los campos personales.');
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/estudiantes', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ cedula, nombre, correo, telefono, direccion, nombreCarrera })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          alert('Estudiante registrado correctamente');
+          goToTab('parametros');
+        } else {
+          alert('Error: ' + data.error);
+        }
+      } catch (err) {
+        console.error('Error al guardar estudiante:', err);
+        alert('Ocurrió un error al registrar al estudiante.');
+      }
+    }
+
+    // Mostrar resumen en la pestaña de confirmación
+    function mostrarResumen() {
+      const cedula = document.getElementById('carnet').value;
+      const carrera = document.getElementById('filtroTipo').value;
+      const ciclo = document.getElementById('filtroPeriodo').value;
+
+      document.getElementById('resCedula').textContent = cedula;
+      document.getElementById('resCarrera').textContent = carrera;
+      document.getElementById('resCiclo').textContent = ciclo;
+
+      const ul = document.getElementById('resListaMaterias');
+      ul.innerHTML = '';
+      horariosSeleccionados.forEach(horarioId => {
+        const li = document.createElement('li');
+        li.textContent = `Horario ID: ${horarioId}`; // Puedes usar nombres si los tienes
+        ul.appendChild(li);
+      });
+    }
+
+    // Mostrar materias disponibles para matrícula
+    function goToTab(tabName) {
+      showTab(tabName);
+
+      const tab = document.querySelector(`.tab[data-tab="${tabName}"]`);
+      if (tab && tab.classList.contains('disabled')) {
+        tab.classList.remove('disabled');
+      }
+
+      if (tabName === 'matricula') {
+        cargarMateriasDisponibles();
+      }
+      
+      // 👇 Llamar mostrarResumen al llegar a "confirmacion"
+      if (tabName === 'confirmacion') {
+        mostrarResumen();
+      }
+    }
+
+    function openModal() {
+      document.getElementById('paymentModal').style.display = 'block';
+    }
+
+    function closeModal() {
+      document.getElementById('paymentModal').style.display = 'none';
+    }
+
+    let metodoPagoSeleccionado = null;
+
+    function abrirModalSeleccionPago() {
+      document.getElementById('paymentChoiceModal').style.display = 'block';
+    }
+
+    function closePaymentChoiceModal() {
+      document.getElementById('paymentChoiceModal').style.display = 'none';
+    }
+
+    function actualizarDatosOperacion(monto) {
+      const fechaActual = new Date().toLocaleString('es-CR'); // Fecha y hora actual local
+      const idMatricula = sessionStorage.getItem('idMatricula');
+
+      document.getElementById('detalleFechaPago').textContent = fechaActual;
+      document.getElementById('detallePedido').textContent = idMatricula || 'N/A';
+      document.getElementById('detalleImporte').textContent = monto.toLocaleString('es-CR');
+    }
+
+    async function seleccionarMetodoPago(metodo) {
+      metodoPagoSeleccionado = metodo;
+      closePaymentChoiceModal();
+
+      const idMatricula = sessionStorage.getItem('idMatricula');
+
+      if (!idMatricula) {
+        alert('No hay matrícula registrada.');
+        return;
+      }
+
+      if (metodo === 'tarjeta') {
+        try {
+          const response = await fetch(`/api/montoMatricula/${idMatricula}`);
+          const data = await response.json();
+
+          if (data.success) {
+            actualizarDatosOperacion(data.monto);
+            document.getElementById('paymentModal').style.display = 'block';
+          } else {
+            alert('No se pudo calcular el monto de la matrícula.');
+          }
+        } catch (error) {
+          console.error('Error obteniendo monto de matrícula:', error);
+          alert('Error cargando el detalle de pago.');
+        }
+      } else if (metodo === 'efectivo') {
+        // 👇 Llama directamente a la función pagar()
+        pagar();
+        alert('Por favor, presente el pago en efectivo en caja universitaria.');
+      }
+    }
+
+
+    // Cerrar modal de tarjeta
+    function closeModal() {
+      document.getElementById('paymentModal').style.display = 'none';
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const select = document.getElementById('filtroPeriodo');
+
+      // Cargar opciones del select
+      try {
+        const response = await fetch('/api/ciclos');
+        const carreras = await response.json();
+
+        carreras.forEach(periodo => {
+          const option = document.createElement('option');
+          option.value = periodo.NombreCiclo; // O CodigoCarrera si prefieres
+          option.textContent = periodo.NombreCiclo;
+          select.appendChild(option);
+        });
+      } catch (error) {
+        console.error('Error cargando carreras:', error);
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const select = document.getElementById('filtroTipo');
+      const facultadResultado = document.getElementById('facultadResultado');
+
+      // Cargar opciones del select
+      try {
+        const response = await fetch('/api/carreras');
+        const carreras = await response.json();
+
+        carreras.forEach(carrera => {
+          const option = document.createElement('option');
+          option.value = carrera.NombreCarrera; // O CodigoCarrera si prefieres
+          option.textContent = carrera.NombreCarrera;
+          select.appendChild(option);
+        });
+      } catch (error) {
+        console.error('Error cargando carreras:', error);
+      }
+
+      // Manejar selección de carrera
+      select.addEventListener('change', async (event) => {
+        const carreraSeleccionada = event.target.value;
+
+        if (!carreraSeleccionada) {
+          facultadResultado.value = '';
+          return;
+        }
+
+        try {
+          const response = await fetch(`/api/facultadPorCarrera/${encodeURIComponent(carreraSeleccionada)}`);
+          const data = await response.json();
+
+          if (data.Facultad) {
+            facultadResultado.value = data.Facultad;
+          } else {
+            facultadResultado.value = 'Facultad no encontrada.';
+          }
+        } catch (error) {
+          console.error('Error al obtener la facultad:', error);
+          facultadResultado.value = 'Error al cargar la facultad.';
+        }
+      });
+    });
+
+    async function cargarMateriasDisponibles() {
+      const container = document.getElementById('materiasContainer');
+      container.innerHTML = ''; // Limpiar antes
+
+      const cedula = document.querySelector('input[placeholder="101110111"]').value;
+      const carrera = document.getElementById('filtroTipo').value;
+      const ciclo = document.getElementById('filtroPeriodo').value;
+
+      if (!cedula || !carrera || !ciclo) {
+        container.innerHTML = '<p>Faltan datos para cargar materias.</p>';
+        return;
+      }
+
+      const query = new URLSearchParams({ cedula, carrera, ciclo });
+
+      try {
+        const response = await fetch(`/api/materiasDisponibles?${query}`);
+        const materias = await response.json();
+
+        if (materias.length === 0) {
+          container.innerHTML = '<p>No hay materias disponibles para matrícula.</p>';
+          return;
+        }
+
+        materias.forEach(m => {
+          const div = document.createElement('div');
+          div.className = 'materia-card';
+          div.innerHTML = `
+            <h4>${m.Nombre_Materia}</h4>
+            <p>Horario: ${m.Horario}</p>
+            <button onclick="agregarMateria('${m.ID_Horario}')">Agregar</button>
+          `;
+          container.appendChild(div);
+        });
+      } catch (error) {
+        container.innerHTML = '<p>Error al cargar materias.</p>';
+        console.error(error);
+      }
+    }
+
+    let horariosSeleccionados = [];
+
+    function agregarMateria(idHorario) {
+      if (!horariosSeleccionados.includes(idHorario)) {
+        horariosSeleccionados.push(idHorario);
+        alert(`Materia con horario ${idHorario} agregada.`);
+      }
+    }
+
+    async function finalizarMatricula() {
+      const cedula = document.querySelector('carnet').value;
+      const nombreCarrera = document.getElementById('filtroTipo').value;
+      const nombreCiclo = document.getElementById('filtroPeriodo').value;
+
+      if (!cedula || !nombreCarrera || !nombreCiclo || horariosSeleccionados.length === 0) {
+        alert("Faltan datos o no se han seleccionado materias.");
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/finalizarMatricula', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            cedula,
+            nombreCarrera,
+            nombreCiclo,
+            idHorarios: horariosSeleccionados
+          })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          // Guarda el ID de matrícula para usarlo en el pago
+          sessionStorage.setItem('idMatricula', data.idMatricula);
+          alert("¡Matrícula realizada correctamente!");
+          goToTab('financiero');
+        } else {
+          alert("Error al finalizar matrícula");
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Error al procesar matrícula");
+      }
+    }
+
+    async function pagar() {
+      const idMatricula = sessionStorage.getItem('idMatricula');
+      const correo  = document.querySelector('correo').value;
+      if (!metodoPagoSeleccionado) {
+        alert('Seleccione un método de pago antes de continuar.');
+        return;
+      }
+      if (!idMatricula) {
+        alert('No hay matrícula registrada para este pago.');
+        return;
+      }
+      try {
+        const response = await fetch('/api/registrarPago', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            idMatricula,
+            metodoPago: metodoPagoSeleccionado,
+            correo 
+          })
+        });
+        const data = await response.json();
+        if (data.success) {
+          document.getElementById('mensajePago').style.display = 'block';
+
+          setTimeout(() => {
+            closeModal();
+            goToTab('financiero');
+          }, 3000);
+        } else {
+          alert("Error al registrar el pago: " + (data.error || "Desconocido"));
+        }
+      } catch (error) {
+        console.error(error);
+        alert("Error de conexión con el servidor");
+      }
+    }
+
+    async function generarPDFMatricula() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+
+      const cedula = document.querySelector('carnet').value;
+      const nombre = document.querySelectorAll('nombre')[1].value;
+      const correo = document.querySelector('correo').value;
+      const telefono = document.querySelectorAll('telefono')[2].value;
+      const direccion = document.querySelectorAll('direccion')[4].value;
+
+      const carrera = document.getElementById('filtroTipo').value;
+      const ciclo = document.getElementById('filtroPeriodo').value;
+      const fecha = new Date().toLocaleString('es-CR');
+      const idMatricula = sessionStorage.getItem('idMatricula') || 'N/A';
+
+      let materias = horariosSeleccionados.join(', ');
+
+      doc.setFontSize(16);
+      doc.text('Comprobante de Matrícula', 20, 20);
+
+      doc.setFontSize(12);
+      doc.text(`Fecha: ${fecha}`, 20, 30);
+      doc.text(`ID Matrícula: ${idMatricula}`, 20, 40);
+      doc.text(`Cédula: ${cedula}`, 20, 50);
+      doc.text(`Nombre: ${nombre}`, 20, 60);
+      doc.text(`Correo: ${correo}`, 20, 70);
+      doc.text(`Teléfono: ${telefono}`, 20, 80);
+      doc.text(`Dirección: ${direccion}`, 20, 90);
+      doc.text(`Carrera: ${carrera}`, 20, 100);
+      doc.text(`Ciclo: ${ciclo}`, 20, 110);
+      doc.text(`Materias (ID Horarios): ${materias}`, 20, 120);
+
+      doc.text(`Método de pago: ${metodoPagoSeleccionado}`, 20, 130);
+      const monto = document.getElementById('detalleImporte').textContent || 'N/A';
+      doc.setTextColor(200, 0, 0);
+      doc.text(`Monto pagado: ₡ ${monto}`, 20, 140);
+
+      doc.save('comprobante_matricula.pdf');
+    }
+  </script>
+</body>
+</html>

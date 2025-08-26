@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Perfil Docente</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #f5d7a3 0%, #3c6ea5 100%);
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      width: 90%;
+      max-width: 800px;
+      margin: 30px auto;
+      background-color: rgba(255, 255, 255, 0.95);
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      padding: 20px;
+    }
+    .header {
+      background-color: #1C559C;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      border-radius: 8px 8px 0 0;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    .form-group label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 5px;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 8px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .button {
+      background-color: #005f8f;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+      margin-top: 10px;
+      border-radius: 4px;
+    }
+    .button:hover {
+      background-color: #004b70;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h2>Perfil del Docente</h2>
+      <p>Gestión de datos personales</p>
+    </div>
+
+    <form id="perfilDocente">
+      <div class="form-group">
+        <label for="nombre">Nombre completo:</label>
+        <input type="text" id="nombre" name="nombre" value="Docente">
+      </div>
+
+      <div class="form-group">
+        <label for="cedula">Cédula:</label>
+        <input type="text" id="cedula" name="cedula" value="202220222">
+      </div>
+
+      <div class="form-group">
+        <label for="correo">Correo electrónico:</label>
+        <input type="email" id="correo" name="correo" value="202220222@universidad.edu" readonly>
+      </div>
+
+      <div class="form-group">
+        <label for="telefono">Teléfono:</label>
+        <input type="tel" id="telefono" name="telefono" value="8888-8888">
+      </div>
+
+      <div class="form-group">
+        <label for="departamento">Departamento académico:</label>
+        <select id="departamento" name="departamento">
+            <option value="" disabled selected>Seleccione...</option>
+            <option value="informatica">Informática</option>
+            <option value="matematicas">Matemáticas</option>
+            <option value="ingles">Inglés</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="contrasena">Contraseña:</label>
+        <input type="password" id="contrasena" name="contrasena" placeholder="••••••••">
+      </div>
+
+      <button type="submit" class="button">Actualizar datos</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('perfilDocente').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Datos actualizados correctamente.');
+      // Aquí podrías hacer un fetch POST para enviar los datos al backend
+    });
+  </script>
+</body>
+</html>
